@@ -1,0 +1,6 @@
+# Each project is its own repository
+/projects/
+.env
+*.env
+.DS_Store
+Thumbs.db
