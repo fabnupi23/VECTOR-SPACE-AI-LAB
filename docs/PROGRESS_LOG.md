@@ -23,3 +23,6 @@
 * Quality gates: ruff, strict mypy, 110 tests (94% coverage); a fresh clone passes; secret scan clean; no data tracked.
 * Project 1 published as a public GitHub repository: https://github.com/fabnupi23/vector-space-data-engineering
 * Institutional documents added: `docs/FINAL_IMPLEMENTATION_REPORT.md`, `docs/SCIENTIFIC_PUBLICATION_STATUS.md`.
+* CI on `main` (be2a707) green: lint/types/tests/audit, Docker smoke test, and real-data reproducibility on Linux. The first attempt failed when the download from data.nasa.gov timed out; the re-run passed, and the archive is now cached in Actions by its SHA-256. Two Linux runs produced artifacts byte-identical to the Windows E5 reference (CI run 49056267265; not part of the paper's reported results).
+* Tag `v0.1.0` and GitHub release created: https://github.com/fabnupi23/vector-space-data-engineering/releases/tag/v0.1.0
+* The lab is linked from software-engineering-portfolio under "Related work" (outside `portfolio.json`).
