@@ -26,3 +26,30 @@
 * CI on `main` (be2a707) green: lint/types/tests/audit, Docker smoke test, and real-data reproducibility on Linux. The first attempt failed when the download from data.nasa.gov timed out; the re-run passed, and the archive is now cached in Actions by its SHA-256. Two Linux runs produced artifacts byte-identical to the Windows E5 reference (CI run 49056267265; not part of the paper's reported results).
 * Tag `v0.1.0` and GitHub release created: https://github.com/fabnupi23/vector-space-data-engineering/releases/tag/v0.1.0
 * The lab is linked from software-engineering-portfolio under "Related work" (outside `portfolio.json`).
+
+## 2026-12-14
+* Project 2 redesigned before implementation. Anomaly detection was dropped because it overlaps with the owner's Master's thesis (in progress). The new focus is RUL prediction, sensitivity to protocol and preparation choices, leakage, and calibrated uncertainty. The design was approved by the owner.
+* Project 2 implemented on the project-1 pipeline (pinned at v0.1.0). It includes data preparation, five models, five interval methods, experiments E1–E7, signed model bundles, an API, a CLI, Docker and CI.
+* Experiments E1–E5 and E7 executed. Two post-hoc changes are disclosed in the paper:
+  * E1 validation is now measured against the capped target;
+  * normalized conformal prediction was added to E4 and E5.
+* The timing experiment (E6) was disturbed twice:
+  * the first time by Defender and Windows Update;
+  * the second time by battery charging from 37% with 2.6 GB of free RAM, which made it 2.2–4.7× slower.
+  An external gate now waits for AC power, battery ≥ 95%, ≥ 5 GB free RAM and a quiet machine for 120 s. Both contaminated runs are kept.
+
+## 2026-12-15
+* E6 reported run executed under the gate (164.7 s, AC power).
+* Publication package written: folders 01–10, and the paper in EN and ES built to PDF, DOCX and TeX. Status: DRAFT, pending owner review. Nothing submitted.
+* Quality gates:
+  * ruff and mypy pass;
+  * 93 tests pass (91% coverage);
+  * a fresh clone passes;
+  * pip-audit is clean;
+  * the secret scan is clean.
+* Project 2 published: https://github.com/fabnupi23/vector-space-telemetry-ai
+* The first CI run failed in two jobs:
+  * Docker: the runtime stage tried to re-resolve the `git+https` pin without git;
+  * real-data: the job was missing the `api` extra.
+  Both were fixed. All three jobs then passed, including the Linux check that the silver layer is identical to project 1's. In CI, the Docker image returned the same demo prediction as the Windows machine.
+* Tag `v0.1.0` and GitHub release created: https://github.com/fabnupi23/vector-space-telemetry-ai/releases/tag/v0.1.0
